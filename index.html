@@ -13,10 +13,10 @@
     <div class="header-inner container">
       <a class="logo" href="#" aria-label="На главную">LOGO</a>
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#services">Услуги</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#team">Команда</a>
-        <a href="#reviews">Отзывы</a>
+        <a aria-disabled="true">Услуги</a>
+        <a aria-disabled="true">Галерея</a>
+        <a aria-disabled="true">Команда</a>
+        <a aria-disabled="true">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
     </div>
@@ -35,7 +35,7 @@
   <main class="booking-main">
     <div class="container">
       <div class="title-row">
-        <a class="back-link" href="#step-2" aria-label="Вернуться на предыдущий этап">←</a>
+        <button class="back-link" type="button" data-back aria-label="Вернуться на предыдущий этап">←</button>
         <h1>Выберите дату и время</h1>
       </div>
 
@@ -50,13 +50,13 @@
           </div>
 
           <div class="calendar" aria-label="Июнь 2025">
-            <span class="weekday" role="columnheader">Пн</span>
-            <span class="weekday" role="columnheader">Вт</span>
-            <span class="weekday" role="columnheader">Ср</span>
-            <span class="weekday" role="columnheader">Чт</span>
-            <span class="weekday" role="columnheader">Пт</span>
-            <span class="weekday" role="columnheader">Сб</span>
-            <span class="weekday" role="columnheader">Вс</span>
+            <span class="weekday">Пн</span>
+            <span class="weekday">Вт</span>
+            <span class="weekday">Ср</span>
+            <span class="weekday">Чт</span>
+            <span class="weekday">Пт</span>
+            <span class="weekday">Сб</span>
+            <span class="weekday">Вс</span>
 
             <span class="day is-muted">26</span>
             <span class="day is-muted">27</span>
@@ -144,7 +144,7 @@
     </div>
     <div class="footer-bottom container">
       <small>© 2026. Все права защищены.</small>
-      <a href="#privacy">Политика конфиденциальности</a>
+      <a aria-disabled="true">Политика конфиденциальности</a>
     </div>
   </footer>
 </body>

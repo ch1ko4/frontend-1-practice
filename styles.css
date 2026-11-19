@@ -32,8 +32,12 @@ a {
 }
 
 button:not(:disabled),
-a {
+a[href] {
   cursor: pointer;
+}
+
+a:not([href]) {
+  cursor: default;
 }
 
 a {
@@ -161,6 +165,10 @@ a {
 
 .back-link {
   width: 15px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-size: 23px;
   line-height: 1;
   transition: transform 150ms ease;
@@ -220,8 +228,8 @@ a {
   transition: background 150ms ease, color 150ms ease;
 }
 
-.month-controls button:hover,
-.month-controls button:focus-visible {
+.month-controls button:not(:disabled):hover,
+.month-controls button:not(:disabled):focus-visible {
   background: #dedede;
   color: #222;
 }
@@ -491,6 +499,18 @@ button.day:focus-visible {
   }
 }
 
+@media (max-width: 700px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .calendar-card,
+  .time-card {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 650px) {
   .site-header {
     height: auto;
@@ -521,16 +541,6 @@ button.day:focus-visible {
 
   .booking-main {
     padding-top: 27px;
-  }
-
-  .booking-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .calendar-card,
-  .time-card {
-    min-height: 0;
   }
 
   .site-footer {

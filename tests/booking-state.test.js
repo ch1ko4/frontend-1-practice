@@ -74,6 +74,7 @@ test('keeps the current time when a disabled slot is requested', () => {
 test('binds controls, renders selection, and submits the current booking', () => {
   const summary = new FakeElement();
   const next = new FakeElement();
+  const back = new FakeElement();
   const dates = [new FakeElement({ date: '6' }), new FakeElement({ date: '9' })];
   const times = [
     new FakeElement({ time: '11:00' }, true),
@@ -82,25 +83,32 @@ test('binds controls, renders selection, and submits the current booking', () =>
   ];
   const document = {
     querySelector(selector) {
-      return selector === '[data-booking-summary]' ? summary : next;
+      if (selector === '[data-booking-summary]') return summary;
+      if (selector === '[data-next]') return next;
+      return back;
     },
     querySelectorAll(selector) {
       return selector === '[data-date]' ? dates : times;
     },
   };
   let submittedState;
+  let wentBack = false;
 
   bindBookingControls(document, (state) => {
     submittedState = state;
+  }, () => {
+    wentBack = true;
   });
   times[2].click();
   times[0].click();
   dates[1].click();
   next.click();
+  back.click();
 
   assert.equal(times[2].classList.contains('is-selected'), true);
   assert.equal(times[0].classList.contains('is-selected'), false);
   assert.equal(dates[1].attributes['aria-pressed'], 'true');
   assert.equal(summary.textContent, 'Выбранные дата и время: 9 июня 15:00');
   assert.deepEqual(submittedState, { date: 9, time: '15:00' });
+  assert.equal(wentBack, true);
 });

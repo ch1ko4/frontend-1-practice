@@ -17,14 +17,18 @@
     return `Выбранные дата и время: ${state.date} июня ${state.time}`;
   }
 
-  function bindBookingControls(doc, onContinue) {
+  function bindBookingControls(doc, onContinue, onBack) {
     let state = createBookingState();
     const summary = doc.querySelector('[data-booking-summary]');
     const nextButton = doc.querySelector('[data-next]');
+    const backButton = doc.querySelector('[data-back]');
     const dates = Array.from(doc.querySelectorAll('[data-date]'));
     const times = Array.from(doc.querySelectorAll('[data-time]'));
     const continueBooking = onContinue || ((booking) => {
       window.alert(`Запись выбрана: ${booking.date} июня, ${booking.time}`);
+    });
+    const returnToPreviousStep = onBack || (() => {
+      if (window.history.length > 1) window.history.back();
     });
 
     function render() {
@@ -59,6 +63,10 @@
 
     if (nextButton) {
       nextButton.addEventListener('click', () => continueBooking({ ...state }));
+    }
+
+    if (backButton) {
+      backButton.addEventListener('click', returnToPreviousStep);
     }
 
     render();
