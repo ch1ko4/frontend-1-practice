@@ -1,0 +1,8 @@
+{
+  "name": "frontend-1-practice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/booking-state.test.js"
+  }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Выбор даты и времени для записи в барбершоп">
+  <title>Выбор даты и времени — барбершоп</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="logo" href="#" aria-label="На главную">LOGO</a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#team">Команда</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="booking-progress" aria-label="Этапы записи">
+    <ol class="progress-list container">
+      <li><span class="step-number">1</span><span>Мастер</span></li>
+      <li><span class="step-number">2</span><span>Услуги</span></li>
+      <li class="is-active" aria-current="step"><span class="step-number">3</span><span>Дата и время</span></li>
+      <li><span class="step-number">4</span><span>Контакты</span></li>
+      <li><span class="step-number">5</span><span>Подтверждение</span></li>
+    </ol>
+  </nav>
+
+  <main class="booking-main">
+    <div class="container">
+      <div class="title-row">
+        <a class="back-link" href="#step-2" aria-label="Вернуться на предыдущий этап">←</a>
+        <h1>Выберите дату и время</h1>
+      </div>
+
+      <div class="booking-grid">
+        <section class="card calendar-card" aria-labelledby="calendar-title">
+          <div class="card-heading">
+            <h2 id="calendar-title">Июнь 2025</h2>
+            <div class="month-controls" aria-label="Навигация по месяцам">
+              <button type="button" aria-label="Предыдущий месяц недоступен" title="Доступен только июнь 2025 года" disabled>‹</button>
+              <button type="button" aria-label="Следующий месяц недоступен" title="Доступен только июнь 2025 года" disabled>›</button>
+            </div>
+          </div>
+
+          <div class="calendar" aria-label="Июнь 2025">
+            <span class="weekday" role="columnheader">Пн</span>
+            <span class="weekday" role="columnheader">Вт</span>
+            <span class="weekday" role="columnheader">Ср</span>
+            <span class="weekday" role="columnheader">Чт</span>
+            <span class="weekday" role="columnheader">Пт</span>
+            <span class="weekday" role="columnheader">Сб</span>
+            <span class="weekday" role="columnheader">Вс</span>
+
+            <span class="day is-muted">26</span>
+            <span class="day is-muted">27</span>
+            <span class="day is-muted">28</span>
+            <span class="day is-muted">29</span>
+            <span class="day is-muted">30</span>
+            <span class="day is-muted">31</span>
+            <span class="day is-muted">1</span>
+
+            <button class="day" type="button" data-date="2" aria-pressed="false">2</button>
+            <button class="day" type="button" data-date="3" aria-pressed="false">3</button>
+            <button class="day" type="button" data-date="4" aria-pressed="false">4</button>
+            <button class="day" type="button" data-date="5" aria-pressed="false">5</button>
+            <button class="day is-selected" type="button" data-date="6" aria-pressed="true">6</button>
+            <span class="day is-muted">7</span>
+            <span class="day is-muted">8</span>
+
+            <button class="day" type="button" data-date="9" aria-pressed="false">9</button>
+            <button class="day" type="button" data-date="10" aria-pressed="false">10</button>
+            <button class="day" type="button" data-date="11" aria-pressed="false">11</button>
+            <button class="day" type="button" data-date="12" aria-pressed="false">12</button>
+            <button class="day" type="button" data-date="13" aria-pressed="false">13</button>
+            <button class="day" type="button" data-date="14" aria-pressed="false">14</button>
+            <button class="day" type="button" data-date="15" aria-pressed="false">15</button>
+
+            <button class="day" type="button" data-date="16" aria-pressed="false">16</button>
+            <button class="day" type="button" data-date="17" aria-pressed="false">17</button>
+            <button class="day" type="button" data-date="18" aria-pressed="false">18</button>
+            <button class="day" type="button" data-date="19" aria-pressed="false">19</button>
+            <button class="day" type="button" data-date="20" aria-pressed="false">20</button>
+            <button class="day" type="button" data-date="21" aria-pressed="false">21</button>
+            <button class="day" type="button" data-date="22" aria-pressed="false">22</button>
+          </div>
+        </section>
+
+        <section class="card time-card" aria-labelledby="time-title">
+          <h2 id="time-title">Доступное время</h2>
+          <div class="time-grid">
+            <button class="time-slot" type="button" data-time="10:00" aria-pressed="false">10:00</button>
+            <button class="time-slot" type="button" data-time="11:00" disabled>
+              <span>11:00</span><small>Занято</small>
+            </button>
+            <button class="time-slot is-selected" type="button" data-time="12:00" aria-pressed="true">12:00</button>
+            <button class="time-slot" type="button" data-time="13:00" disabled>
+              <span>13:00</span><small>Занято</small>
+            </button>
+            <button class="time-slot" type="button" data-time="14:00" aria-pressed="false">14:00</button>
+            <button class="time-slot" type="button" data-time="15:00" aria-pressed="false">15:00</button>
+            <button class="time-slot" type="button" data-time="16:00" aria-pressed="false">16:00</button>
+            <button class="time-slot" type="button" data-time="17:00" aria-pressed="false">17:00</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="booking-summary" aria-label="Подтверждение выбранного времени">
+        <p data-booking-summary aria-live="polite">Выбранные дата и время: 6 июня 12:00</p>
+        <button class="next-button" type="button" data-next>Далее</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="footer-inner container">
+      <section class="footer-about">
+        <a class="logo footer-logo" href="#" aria-label="На главную">LOGO</a>
+        <p>Дружелюбное описание услуг</p>
+      </section>
+      <section class="footer-contacts">
+        <h2>КОНТАКТЫ</h2>
+        <address>
+          <p>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-11a6 6 0 1 0-12 0c0 5.7 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+            ул. Садовая, 15, Москва
+          </p>
+          <a href="tel:+74951234567">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.2 3.8 9.7 7l-1.8 2.1c1 2.1 2.8 3.9 5 5l2.1-1.8 3.2 2.5c.4.3.5.8.3 1.2l-1 2.5c-.2.4-.6.7-1.1.7C9 18.7 5.3 15 4.8 7.6c0-.5.3-.9.7-1.1l2.5-1c.4-.2.9-.1 1.2.3Z"/></svg>
+            +7 (495) 123-45-67
+          </a>
+        </address>
+      </section>
+      <section class="footer-hours">
+        <h2>РЕЖИМ РАБОТЫ</h2>
+        <p>Пн–Пт: 9:00 – 21:00<br>Сб–Вс: 10:00 – 19:00</p>
+      </section>
+    </div>
+    <div class="footer-bottom container">
+      <small>© 2026. Все права защищены.</small>
+      <a href="#privacy">Политика конфиденциальности</a>
+    </div>
+  </footer>
+</body>
+</html>
