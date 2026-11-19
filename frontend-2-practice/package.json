@@ -1,0 +1,9 @@
+{
+  "name": "frontend-2-practice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/calendar.test.js",
+    "test:browser": "node tests/browser-qa.js"
+  }
+}

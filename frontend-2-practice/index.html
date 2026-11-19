@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Выбор даты и времени для записи в барбершоп">
+  <title>Выбор даты и времени — барбершоп</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="logo" href="#" aria-label="На главную">LOGO</a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a aria-disabled="true">Услуги</a>
+        <a aria-disabled="true">Галерея</a>
+        <a aria-disabled="true">Команда</a>
+        <a aria-disabled="true">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="booking-progress" aria-label="Этапы записи">
+    <ol class="progress-list container">
+      <li><span class="step-number">1</span><span>Мастер</span></li>
+      <li><span class="step-number">2</span><span>Услуги</span></li>
+      <li class="is-active" aria-current="step"><span class="step-number">3</span><span>Дата и время</span></li>
+      <li><span class="step-number">4</span><span>Контакты</span></li>
+      <li><span class="step-number">5</span><span>Подтверждение</span></li>
+    </ol>
+  </nav>
+
+  <main class="booking-main">
+    <div class="container">
+      <div class="title-row">
+        <button class="back-link" type="button" data-back aria-label="Вернуться на предыдущий этап">←</button>
+        <h1>Выберите дату и время</h1>
+      </div>
+
+      <div class="booking-grid">
+        <section class="card calendar-card" aria-labelledby="calendar-title">
+          <div class="card-heading">
+            <h2 id="calendar-title" data-calendar-title>Календарь</h2>
+            <div class="month-controls" aria-label="Навигация по месяцам">
+              <button type="button" data-previous-month aria-label="Предыдущий месяц">‹</button>
+              <button type="button" data-next-month aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+
+          <div class="calendar" aria-label="Календарь">
+            <span class="weekday">Пн</span>
+            <span class="weekday">Вт</span>
+            <span class="weekday">Ср</span>
+            <span class="weekday">Чт</span>
+            <span class="weekday">Пт</span>
+            <span class="weekday">Сб</span>
+            <span class="weekday">Вс</span>
+            <div class="calendar-days" data-calendar></div>
+          </div>
+        </section>
+
+        <section class="card time-card" aria-labelledby="time-title">
+          <h2 id="time-title">Доступное время</h2>
+          <div class="time-grid" data-time-grid aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="booking-summary" aria-label="Подтверждение выбранного времени">
+        <p data-booking-summary aria-live="polite">Загрузка доступных дат…</p>
+        <button class="next-button" type="button" data-next disabled>Далее</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="footer-inner container">
+      <section class="footer-about">
+        <a class="logo footer-logo" href="#" aria-label="На главную">LOGO</a>
+        <p>Дружелюбное описание услуг</p>
+      </section>
+      <section class="footer-contacts">
+        <h2>КОНТАКТЫ</h2>
+        <address>
+          <p>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s6-5.3 6-11a6 6 0 1 0-12 0c0 5.7 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+            ул. Садовая, 15, Москва
+          </p>
+          <a href="tel:+74951234567">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.2 3.8 9.7 7l-1.8 2.1c1 2.1 2.8 3.9 5 5l2.1-1.8 3.2 2.5c.4.3.5.8.3 1.2l-1 2.5c-.2.4-.6.7-1.1.7C9 18.7 5.3 15 4.8 7.6c0-.5.3-.9.7-1.1l2.5-1c.4-.2.9-.1 1.2.3Z"/></svg>
+            +7 (495) 123-45-67
+          </a>
+        </address>
+      </section>
+      <section class="footer-hours">
+        <h2>РЕЖИМ РАБОТЫ</h2>
+        <p>Пн–Пт: 9:00 – 21:00<br>Сб–Вс: 10:00 – 19:00</p>
+      </section>
+    </div>
+    <div class="footer-bottom container">
+      <small>© 2026. Все права защищены.</small>
+      <a aria-disabled="true">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
